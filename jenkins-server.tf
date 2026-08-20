@@ -25,7 +25,7 @@ data "aws_ami" "latest" { # aws_ami helps to get AMI ID of the os
 
 resource "aws_instance" "jenkins-server" {   # we are creating a new instance for jenkins-server
     ami = data.aws_ami.latest.id    # we are using the latest ami that we fetched earlier
-    instance_type = "t3.small"     # This is the type of the instance we are creating
+    instance_type = "c7i-flex.large"     # This is the type of the instance we are creating
     subnet_id = aws_subnet.our-public-subnet.id   # this is the id of the subnet we are using to launch the instance
     associate_public_ip_address = true
     user_data = file("./jenkins-server.sh")  # this is the script that will be executed during the creation of the instance
